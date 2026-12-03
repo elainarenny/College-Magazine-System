@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f5f0" />
+    <meta name="description" content="The Common — a magazine for stories, ideas, and images from our college community." />
+    <title>The Common — College Magazine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <section class="welcome" id="welcome" aria-labelledby="welcome-title">
+      <div class="welcome-panel">
+        <a class="brand" href="#" aria-label="The Common home"><span class="brand-mark">C</span><span>THE COMMON</span></a>
+        <div class="welcome-content" id="role-picker">
+          <p class="eyebrow"><span class="dot"></span> A magazine made on campus</p>
+          <h1 id="welcome-title">What brings<br /><em>you here?</em></h1>
+          <p class="welcome-copy">Choose how you’d like to take part in our shared pages.</p>
+          <div class="role-options">
+            <button class="role-option" data-role="reader">
+              <span class="role-symbol">↗</span><span class="role-title">I’m here to read</span>
+              <span class="role-description">Explore stories and join the conversation.</span><span class="role-action">Continue as a reader <b>→</b></span>
+            </button>
+            <button class="role-option" data-role="contributor">
+              <span class="role-symbol">✳</span><span class="role-title">I want to contribute</span>
+              <span class="role-description">Share an idea, a draft, or something you’ve made.</span><span class="role-action">Continue as a contributor <b>→</b></span>
+            </button>
+            <button class="role-option" data-role="moderator">
+              <span class="role-symbol">✎</span><span class="role-title">I’m a moderator</span>
+              <span class="role-description">Sign in to review stories waiting for approval.</span><span class="role-action">Moderator sign in <b>→</b></span>
+            </button>
+          </div>
+          <p class="welcome-footnote">Anyone can read. No account needed to explore.</p>
+        </div>
+        <form class="moderator-login" id="moderator-login" hidden>
+          <button type="button" class="back-link" id="back-to-roles">← All roles</button>
+          <p class="eyebrow">The editorial desk</p>
+          <h1>Welcome<br /><em>back.</em></h1>
+          <p class="welcome-copy">Sign in to review community submissions.</p>
+          <label>Email address<input name="email" type="email" autocomplete="username" placeholder="editor@thecommon.edu" required /></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required /></label>
+          <p class="demo-hint">Demo access: <strong>editor@thecommon.edu</strong> / <strong>common2025</strong></p>
+          <button class="button button-dark login-button" type="submit">Sign in to editorial desk <span>↗</span></button>
+          <p class="login-feedback" id="login-feedback" aria-live="polite"></p>
+          <p class="welcome-footnote">Prototype sign-in only. Real moderator accounts require a secure server.</p>
+        </form>
+      </div>
+      <div class="welcome-art" aria-hidden="true">
+        <div class="welcome-photo"></div>
+        <div class="issue-card"><span>ISSUE NO. 08</span><strong>The<br />in-between</strong><i>FALL 2025</i></div>
+        <p>Every voice<br />has a place.</p>
+        <small>AN OPEN NOTEBOOK FOR CAMPUS LIFE</small>
+      </div>
+    </section>
+
+    <div id="magazine" hidden>
+      <header class="site-header">
+        <a class="brand" href="#" aria-label="The Common home"><span class="brand-mark">C</span><span>THE COMMON</span></a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="#latest">Read</a><a href="#about">About</a><a href="#contribute">Contributors</a>
+          <button id="review-nav" hidden>Review queue <span id="nav-pending"></span></button>
+        </nav>
+        <div class="header-actions">
+          <span class="role-label" id="role-label"></span>
+          <button class="text-button" id="switch-role">Switch role</button>
+          <button class="icon-button" id="search-focus" aria-label="Search stories"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg></button>
+          <button class="button button-dark contributor-action" id="open-submit">Submit a story <span>↗</span></button>
+          <button class="icon-button mobile-menu" id="mobile-menu" aria-label="Toggle navigation"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+        </div>
+      </header>
+
+      <main id="reader-view">
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="dot"></span> A magazine made on campus</p>
+            <h1>Ideas have a<br /><em>place here.</em></h1>
+            <p>Stories, perspectives, and creative work from the people who make our college what it is.</p>
+            <a class="under-link" href="#latest">Explore the latest <span>↓</span></a>
+          </div>
+          <div class="hero-image" role="img" aria-label="Friends spending time together outdoors">
+            <span class="hero-caption">A little room for all of us.</span><span class="hero-star">✳</span>
+          </div>
+        </section>
+        <div class="ticker"><div>MADE HERE, SHARED EVERYWHERE <i>✳</i> STUDENT VOICES <i>✳</i> OPEN TO EVERY PERSPECTIVE <i>✳</i> MADE HERE, SHARED EVERYWHERE <i>✳</i></div></div>
+
+        <section class="latest section-wrap" id="latest">
+          <div class="section-heading">
+            <div><p class="eyebrow">From the campus community</p><h2>Fresh off the <em>press.</em></h2></div>
+            <a class="under-link desktop-link" href="#stories">View all stories <span>↗</span></a>
+          </div>
+          <div class="filters">
+            <div class="category-list" role="group" aria-label="Filter stories">
+              <button class="category-chip active" data-category="All">All stories</button>
+              <button class="category-chip" data-category="Campus life">Campus life</button>
+              <button class="category-chip" data-category="Perspectives">Perspectives</button>
+              <button class="category-chip" data-category="Arts & culture">Arts &amp; culture</button>
+              <button class="category-chip" data-category="Field notes">Field notes</button>
+            </div>
+            <label class="search-box"><span class="sr-only">Search stories</span><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg><input id="story-search" type="search" placeholder="Find a story" /></label>
+          </div>
+          <div class="story-grid" id="stories">
+            <article class="story-card feature-card" data-category="Campus life" data-title="The quiet revolution of the campus garden">
+              <button class="story-image image-garden" data-story="garden" aria-label="Read The quiet revolution of the campus garden"><span class="image-label">CAMPUS LIFE</span><span class="image-arrow">↗</span></button>
+              <div class="story-meta"><span>Words by Maya Chen</span><span>6 min read</span></div>
+              <button class="story-title" data-story="garden">The quiet revolution of the campus garden</button>
+              <p class="story-excerpt">A small patch of green is changing how we think about food, community, and what it means to grow together.</p>
+              <div class="story-footer"><span>October 18, 2025</span><span class="rating">★ <b>4.8</b> <small>(24)</small></span></div>
+            </article>
+            <article class="story-card" data-category="Perspectives" data-title="On learning to change your mind">
+              <button class="story-image image-library" data-story="mind" aria-label="Read On learning to change your mind"><span class="image-label">PERSPECTIVES</span><span class="image-arrow">↗</span></button>
+              <div class="story-meta"><span>Words by Eli Thompson</span><span>4 min read</span></div>
+              <button class="story-title" data-story="mind">On learning to change your mind</button>
+              <p class="story-excerpt">Maybe growth isn’t about having better answers. Maybe it’s about asking better questions.</p>
+              <div class="story-footer"><span>October 12, 2025</span><span class="rating">★ <b>4.9</b> <small>(18)</small></span></div>
+            </article>
+            <article class="story-card" data-category="Arts & culture" data-title="A love letter to the campus radio station">
+              <button class="story-image image-radio" data-story="radio" aria-label="Read A love letter to the campus radio station"><span class="image-label">ARTS &amp; CULTURE</span><span class="image-arrow">↗</span></button>
+              <div class="story-meta"><span>Words by Sam Rivera</span><span>5 min read</span></div>
+              <button class="story-title" data-story="radio">A love letter to the campus radio station</button>
+              <p class="story-excerpt">Static, late-night playlists, and the magic of finding your people on the airwaves.</p>
+              <div class="story-footer"><span>October 06, 2025</span><span class="rating">★ <b>4.7</b> <small>(31)</small></span></div>
+            </article>
+            <article class="story-card" data-category="Field notes" data-title="Notes from the long way home">
+              <button class="story-image image-walk" data-story="walk" aria-label="Read Notes from the long way home"><span class="image-label">FIELD NOTES</span><span class="image-arrow">↗</span></button>
+              <div class="story-meta"><span>Words by Noor Patel</span><span>3 min read</span></div>
+              <button class="story-title" data-story="walk">Notes from the long way home</button>
+              <p class="story-excerpt">A photo diary of the small things you notice when you stop rushing between places.</p>
+              <div class="story-footer"><span>September 29, 2025</span><span class="rating">★ <b>4.6</b> <small>(12)</small></span></div>
+            </article>
+            <article class="story-card" data-category="Campus life" data-title="The places we keep coming back to">
+              <button class="story-image image-cafe" data-story="places" aria-label="Read The places we keep coming back to"><span class="image-label">CAMPUS LIFE</span><span class="image-arrow">↗</span></button>
+              <div class="story-meta"><span>Words by Jordan Lee</span><span>7 min read</span></div>
+              <button class="story-title" data-story="places">The places we keep coming back to</button>
+              <p class="story-excerpt">Five students, five favorite corners, and the rituals that make a campus feel like yours.</p>
+              <div class="story-footer"><span>September 22, 2025</span><span class="rating">★ <b>4.8</b> <small>(20)</small></span></div>
+            </article>
+            <article class="story-card" data-category="Perspectives" data-title="A syllabus for being a person">
+              <button class="story-image image-sky" data-story="syllabus" aria-label="Read A syllabus for being a person"><span class="image-label">PERSPECTIVES</span><span class="image-arrow">↗</span></button>
+              <div class="story-meta"><span>Words by Professor A. Brooks</span><span>5 min read</span></div>
+              <button class="story-title" data-story="syllabus">A syllabus for being a person</button>
+              <p class="story-excerpt">What if the most important things we learn together don’t fit neatly into a course outline?</p>
+              <div class="story-footer"><span>September 15, 2025</span><span class="rating">★ <b>4.9</b> <small>(27)</small></span></div>
+            </article>
+          </div>
+          <p class="empty-state" id="empty-state" hidden>No stories match. Try another search or category.</p>
+        </section>
+        <section class="pitch-band" id="contribute">
+          <div class="pitch-decoration">✳</div>
+          <p class="eyebrow">Your voice belongs here</p>
+          <h2>Got a story<br />on your <em>mind?</em></h2>
+          <p>Essays, poems, photos, hot takes, half-formed ideas. We want to hear what you have to say.</p>
+          <button class="button button-light" id="pitch-submit">Pitch us something <span>↗</span></button>
+        </section>
+        <section class="about section-wrap" id="about">
+          <div class="about-label">✳ &nbsp; ABOUT THE COMMON</div>
+          <p>We’re an independent college magazine made by students, faculty, alumni, and curious people everywhere. A shared place to tell the stories that bring our community closer.</p>
+          <a class="under-link" href="#contribute">Meet the community <span>↗</span></a>
+        </section>
+      </main>
+
+      <section class="moderator-dashboard section-wrap" id="moderator-dashboard" hidden>
+        <div class="dashboard-heading">
+          <div><p class="eyebrow">The editorial desk</p><h1>Review <em>queue.</em></h1><p>Read each submission, then approve it for the magazine or decline it.</p></div>
+          <button class="button button-outline" id="back-to-magazine">← Back to magazine</button>
+        </div>
+        <div class="queue-count"><strong id="pending-count">0</strong><span>stories waiting for review</span></div>
+        <div id="pending-list" class="review-list"></div>
+        <div class="review-empty" id="review-empty" hidden><span>✳</span><h2>You’re all caught up.</h2><p>New community submissions will show up here.</p></div>
+        <h2 class="reviewed-heading">Recently reviewed</h2>
+        <div id="reviewed-list" class="review-list"></div>
+      </section>
+
+      <footer class="site-footer">
+        <a class="brand" href="#"><span class="brand-mark">C</span><span>THE COMMON</span></a>
+        <span>An open notebook for campus life. © 2025</span>
+        <a href="mailto:hello@thecommon.example">Say hello ↗</a>
+      </footer>
+    </div>
+
+    <div class="overlay" id="article-overlay" aria-hidden="true">
+      <section class="dialog article-dialog" role="dialog" aria-modal="true" aria-labelledby="article-title">
+        <button class="close-button" data-close aria-label="Close article">×</button>
+        <div class="dialog-image" id="dialog-image"></div>
+        <div class="dialog-content">
+          <p class="eyebrow" id="article-category"></p><h2 id="article-title"></h2><p class="byline" id="article-byline"></p>
+          <div class="article-body" id="article-body"></div>
+          <div class="rating-panel"><span>Enjoyed this story? Give it a rating.</span><div class="star-picker" role="group" aria-label="Rate this story">
+            <button data-rating="1" aria-label="1 star">☆</button><button data-rating="2" aria-label="2 stars">☆</button><button data-rating="3" aria-label="3 stars">☆</button><button data-rating="4" aria-label="4 stars">☆</button><button data-rating="5" aria-label="5 stars">☆</button>
+          </div><span id="rating-feedback" aria-live="polite"></span></div>
+          <section class="comments"><h3>Join the conversation <span id="comment-count"></span></h3><div id="comment-list"></div>
+            <form id="comment-form"><label class="sr-only" for="comment-input">Write a comment</label><input id="comment-input" placeholder="Add a thoughtful comment…" maxlength="240" required /><button class="button button-dark" type="submit">Post</button></form>
+          </section>
+        </div>
+      </section>
+    </div>
+
+    <div class="overlay" id="submit-overlay" aria-hidden="true">
+      <section class="dialog submit-dialog" role="dialog" aria-modal="true" aria-labelledby="submit-title">
+        <button class="close-button" data-close aria-label="Close submission form">×</button>
+        <p class="eyebrow">A note from you</p><h2 id="submit-title">Bring us<br /><em>your idea.</em></h2>
+        <p class="submit-intro">Start with a pitch or save a draft. Editors review submissions before anything goes live.</p>
+        <form id="submission-form" class="submission-form">
+          <label>Your name<input name="name" placeholder="How should we credit you?" required /></label>
+          <label>Email address<input name="email" type="email" placeholder="you@example.com" required /></label>
+          <label>Story title<input name="title" placeholder="A working title is just fine" required /></label>
+          <label>Format<select name="format" required><option value="">Choose a format</option><option>Article / essay</option><option>Op-ed</option><option>Photography</option><option>Poetry</option><option>Other</option></select></label>
+          <label class="full-field">Your pitch or draft<textarea name="body" rows="4" placeholder="Tell us what you’re thinking…" required></textarea></label>
+          <div class="form-actions full-field"><button class="button button-outline" id="save-draft" type="button">Save draft</button><button class="button button-dark" type="submit">Send to editors <span>↗</span></button></div>
+          <p class="form-feedback full-field" id="submission-feedback" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
