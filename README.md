@@ -1,1 +1,1 @@
-# College-Magazine-part-2
+College Magazine System
